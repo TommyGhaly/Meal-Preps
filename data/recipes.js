@@ -2291,6 +2291,328 @@ const RECIPES = [
     'Lift the ribs out carefully; they will be barely holding together. Strain the liquid, skim off the fat, and reduce it hard on the stove for 10–15 minutes until glossy and syrupy.',
     'Boil and mash the potatoes while the sauce reduces. Spoon the glaze over the ribs and serve on the mash.'
   ]
+},
+
+/* ══════════════════════════════════════════════════════════════════════
+   SNACKS & DRINKS — smoothies, shakes, dips and bars.
+   Portion sizes are deliberately smaller than a meal.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ---------------------------------- vegan ---------------------------------- */
+{
+  id: 'v-s-1',
+  name: 'Green Machine Smoothie',
+  diet: 'vegan', meal: 'snack', emoji: '🥬',
+  time: 5, servings: 2, difficulty: 'Easy',
+  blurb: 'Spinach, pineapple, banana and ginger. Tastes like tropical fruit; the spinach disappears entirely.',
+  tags: ['Quick', 'No Cook', 'High Fiber'],
+  nutrition: { calories: 292, protein: 8, carbs: 42, fat: 10 },
+  micros: { fiber: 8, sugar: 26, sodium: 120, potassium: 940, calcium: 320, iron: 3.4, vitaminC: 96, vitaminA: 480 },
+  ingredients: [
+    { item: 'Baby spinach',           qty: 3,   unit: 'cup',   aisle: 'Produce' },
+    { item: 'Frozen pineapple',       qty: 1.5, unit: 'cup',   aisle: 'Frozen' },
+    { item: 'Frozen banana',          qty: 1,   unit: 'whole', aisle: 'Frozen' },
+    { item: 'Unsweetened almond milk',qty: 1.5, unit: 'cup',   aisle: 'Dairy Alternatives' },
+    { item: 'Fresh ginger',           qty: 1,   unit: 'inch',  aisle: 'Produce' },
+    { item: 'Ground flaxseed',        qty: 2,   unit: 'tbsp',  aisle: 'Nuts & Seeds' },
+    { item: 'Lime',                   qty: 1,   unit: 'whole', aisle: 'Produce' }
+  ],
+  steps: [
+    'Put the almond milk in the blender first — liquid at the bottom stops the blades cavitating and saves you scraping.',
+    'Add the spinach and blend on its own for 20 seconds until completely smooth. Doing the greens first is why good green smoothies have no leafy flecks.',
+    'Add the frozen fruit, ginger, flaxseed and lime juice, and blend until thick and uniform.',
+    'Serve immediately — it separates within about ten minutes.'
+  ]
+},
+{
+  id: 'v-s-2',
+  name: 'Strawberry Banana Protein Shake',
+  diet: 'vegan', meal: 'snack', emoji: '🍓',
+  time: 5, servings: 1, difficulty: 'Easy',
+  blurb: 'The plain one everybody actually drinks. Frozen fruit gives it body without ice watering it down.',
+  tags: ['Quick', 'Post-Workout', 'High Protein'],
+  nutrition: { calories: 332, protein: 25, carbs: 44, fat: 6 },
+  micros: { fiber: 8, sugar: 24, sodium: 220, potassium: 900, calcium: 480, iron: 3.0, vitaminC: 88, vitaminA: 40 },
+  ingredients: [
+    { item: 'Frozen strawberries',    qty: 1.5, unit: 'cup',   aisle: 'Frozen' },
+    { item: 'Frozen banana',          qty: 1,   unit: 'whole', aisle: 'Frozen' },
+    { item: 'Vegan protein powder',   qty: 1,   unit: 'scoop', aisle: 'Pantry' },
+    { item: 'Unsweetened soy milk',   qty: 1.25,unit: 'cup',   aisle: 'Dairy Alternatives' },
+    { item: 'Chia seeds',             qty: 1,   unit: 'tbsp',  aisle: 'Nuts & Seeds' },
+    { item: 'Vanilla extract',        qty: 0.5, unit: 'tsp',   aisle: 'Pantry' }
+  ],
+  steps: [
+    'Blend the soy milk, protein powder and vanilla first so the powder dissolves without clumping.',
+    'Add the frozen fruit and chia and blend until smooth and pourable but still thick.',
+    'If it stalls, add milk one tablespoon at a time rather than a splash — a shake goes thin very fast.'
+  ]
+},
+{
+  id: 'v-s-3',
+  name: 'Mango Turmeric Lassi',
+  diet: 'vegan', meal: 'snack', emoji: '🥭',
+  time: 5, servings: 2, difficulty: 'Easy',
+  blurb: 'Coconut yogurt, ripe mango, turmeric and cardamom. Cooling, faintly spiced, no dairy.',
+  tags: ['Quick', 'No Cook', 'Gluten Free'],
+  nutrition: { calories: 282, protein: 6, carbs: 46, fat: 8 },
+  micros: { fiber: 5, sugar: 34, sodium: 60, potassium: 520, calcium: 180, iron: 1.4, vitaminC: 60, vitaminA: 220 },
+  ingredients: [
+    { item: 'Frozen mango',           qty: 2,   unit: 'cup',   aisle: 'Frozen' },
+    { item: 'Coconut yogurt',         qty: 1,   unit: 'cup',   aisle: 'Dairy Alternatives' },
+    { item: 'Unsweetened almond milk',qty: 0.75,unit: 'cup',   aisle: 'Dairy Alternatives' },
+    { item: 'Ground turmeric',        qty: 0.5, unit: 'tsp',   aisle: 'Spices & Herbs' },
+    { item: 'Ground cardamom',        qty: 0.25,unit: 'tsp',   aisle: 'Spices & Herbs' },
+    { item: 'Maple syrup',            qty: 1,   unit: 'tbsp',  aisle: 'Pantry' },
+    { item: 'Lime',                   qty: 0.5, unit: 'whole', aisle: 'Produce' }
+  ],
+  steps: [
+    'Blend everything until completely smooth.',
+    'Taste before sweetening further — ripe mango usually carries it on its own.',
+    'A squeeze of lime at the end keeps the turmeric from tasting dusty. Serve cold.'
+  ]
+},
+{
+  id: 'v-s-4',
+  name: 'Peanut Butter Cup Protein Shake',
+  diet: 'vegan', meal: 'snack', emoji: '🥜',
+  time: 5, servings: 1, difficulty: 'Easy',
+  blurb: 'Cocoa and peanut butter, thick enough to need a straw with some effort. The one that feels like cheating.',
+  tags: ['Post-Workout', 'High Protein', 'Quick'],
+  nutrition: { calories: 384, protein: 28, carbs: 36, fat: 14 },
+  micros: { fiber: 9, sugar: 18, sodium: 280, potassium: 1020, calcium: 460, iron: 4.2, vitaminC: 10, vitaminA: 30 },
+  ingredients: [
+    { item: 'Frozen banana',          qty: 1.5, unit: 'whole', aisle: 'Frozen' },
+    { item: 'Peanut butter',          qty: 2,   unit: 'tbsp',  aisle: 'Pantry' },
+    { item: 'Cacao powder',           qty: 2,   unit: 'tbsp',  aisle: 'Pantry' },
+    { item: 'Vegan protein powder',   qty: 1,   unit: 'scoop', aisle: 'Pantry' },
+    { item: 'Unsweetened soy milk',   qty: 1,   unit: 'cup',   aisle: 'Dairy Alternatives' },
+    { item: 'Rolled oats',            qty: 2,   unit: 'tbsp',  aisle: 'Grains & Bread' },
+    { item: 'Sea salt',               qty: 0.25,unit: 'tsp',   aisle: 'Spices & Herbs' }
+  ],
+  steps: [
+    'Blend the soy milk, cacao, protein powder and oats first until there is no dry powder left anywhere.',
+    'Add the frozen banana, peanut butter and salt, and blend until thick and glossy.',
+    'The salt is not optional — without it the cocoa tastes flat and chalky.'
+  ]
+},
+{
+  id: 'v-s-5',
+  name: 'Cocoa Date Energy Balls',
+  diet: 'vegan', meal: 'snack', emoji: '🍫',
+  time: 15, servings: 12, difficulty: 'Easy',
+  blurb: 'Dates, oats, cocoa and almond butter blitzed and rolled. No baking, keeps for two weeks.',
+  tags: ['No Cook', 'Meal Prep', 'Portable'],
+  nutrition: { calories: 228, protein: 6, carbs: 28, fat: 10 },
+  micros: { fiber: 5, sugar: 18, sodium: 60, potassium: 380, calcium: 60, iron: 1.8, vitaminC: 0, vitaminA: 2 },
+  ingredients: [
+    { item: 'Medjool dates',      qty: 16,  unit: 'whole', aisle: 'Produce' },
+    { item: 'Rolled oats',        qty: 1.5, unit: 'cup',   aisle: 'Grains & Bread' },
+    { item: 'Almond butter',      qty: 0.5, unit: 'cup',   aisle: 'Pantry' },
+    { item: 'Cacao powder',       qty: 0.33,unit: 'cup',   aisle: 'Pantry' },
+    { item: 'Ground flaxseed',    qty: 3,   unit: 'tbsp',  aisle: 'Nuts & Seeds' },
+    { item: 'Vanilla extract',    qty: 1,   unit: 'tsp',   aisle: 'Pantry' },
+    { item: 'Sea salt',           qty: 0.5, unit: 'tsp',   aisle: 'Spices & Herbs' },
+    { item: 'Sesame seeds',       qty: 3,   unit: 'tbsp',  aisle: 'Nuts & Seeds' }
+  ],
+  steps: [
+    'Pit the dates. If they are at all dry, soak them in hot water for 10 minutes and drain well — dry dates will not bind and the mixture crumbles.',
+    'Blitz the oats in a food processor to a coarse flour, then tip in everything else.',
+    'Process until the mixture climbs the sides and clumps into a ball. It should hold when you squeeze a pinch; if not, add a teaspoon of water at a time.',
+    'Roll into 12 balls, then roll each through the sesame seeds.',
+    'Chill 30 minutes to firm up. Keeps 2 weeks refrigerated or 3 months frozen.'
+  ]
+},
+{
+  id: 'v-s-6',
+  name: 'Roasted Red Pepper Hummus with Crudités',
+  diet: 'vegan', meal: 'snack', emoji: '🥕',
+  time: 15, servings: 6, difficulty: 'Easy',
+  blurb: 'Properly smooth hummus — the trick is ice water and over-blending — with raw vegetables for dipping.',
+  tags: ['No Cook', 'Meal Prep', 'High Fiber'],
+  nutrition: { calories: 268, protein: 9, carbs: 26, fat: 14 },
+  micros: { fiber: 8, sugar: 6, sodium: 420, potassium: 540, calcium: 110, iron: 2.8, vitaminC: 76, vitaminA: 620 },
+  ingredients: [
+    { item: 'Chickpeas',          qty: 2,   unit: 'can',   aisle: 'Pantry' },
+    { item: 'Tahini',             qty: 0.5, unit: 'cup',   aisle: 'Pantry' },
+    { item: 'Roasted red peppers',qty: 8,   unit: 'oz',    aisle: 'Pantry' },
+    { item: 'Lemon',              qty: 2,   unit: 'whole', aisle: 'Produce' },
+    { item: 'Garlic',             qty: 2,   unit: 'clove', aisle: 'Produce' },
+    { item: 'Ground cumin',       qty: 1,   unit: 'tsp',   aisle: 'Spices & Herbs' },
+    { item: 'Smoked paprika',     qty: 1,   unit: 'tsp',   aisle: 'Spices & Herbs' },
+    { item: 'Olive oil',          qty: 3,   unit: 'tbsp',  aisle: 'Pantry' },
+    { item: 'Carrot',             qty: 4,   unit: 'whole', aisle: 'Produce' },
+    { item: 'Cucumber',           qty: 2,   unit: 'whole', aisle: 'Produce' },
+    { item: 'Red bell pepper',    qty: 2,   unit: 'whole', aisle: 'Produce' }
+  ],
+  steps: [
+    'Blend the tahini with the lemon juice and garlic alone for a full minute first. It will seize into a thick paste — that is exactly what you want, and it is the step that makes hummus fluffy rather than gritty.',
+    'Add the drained chickpeas, drained roasted peppers, cumin, paprika and 1 tsp salt.',
+    'Blend for 3–4 minutes, far longer than feels necessary, adding 3–5 tbsp of ice water in stages until it is pale and completely smooth.',
+    'Spread into a bowl, swirl the surface with the back of a spoon and pool the olive oil in the well.',
+    'Cut the carrot, cucumber and pepper into batons and serve alongside.'
+  ]
+},
+{
+  id: 'v-s-7',
+  name: 'Chewy Trail Mix Granola Bars',
+  diet: 'vegan', meal: 'snack', emoji: '🍯',
+  time: 40, servings: 10, difficulty: 'Medium',
+  blurb: 'Bars that hold together without being rock hard, because the syrup gets boiled to the right stage.',
+  tags: ['Meal Prep', 'Portable', 'Freezer Friendly'],
+  nutrition: { calories: 296, protein: 8, carbs: 34, fat: 14 },
+  micros: { fiber: 5, sugar: 16, sodium: 95, potassium: 320, calcium: 70, iron: 2.0, vitaminC: 0, vitaminA: 2 },
+  ingredients: [
+    { item: 'Rolled oats',        qty: 2.5, unit: 'cup',   aisle: 'Grains & Bread' },
+    { item: 'Almonds',            qty: 1,   unit: 'cup',   aisle: 'Nuts & Seeds' },
+    { item: 'Pumpkin seeds',      qty: 0.5, unit: 'cup',   aisle: 'Nuts & Seeds' },
+    { item: 'Dried cranberries',  qty: 0.75,unit: 'cup',   aisle: 'Pantry' },
+    { item: 'Almond butter',      qty: 0.66,unit: 'cup',   aisle: 'Pantry' },
+    { item: 'Maple syrup',        qty: 0.5, unit: 'cup',   aisle: 'Pantry' },
+    { item: 'Coconut oil',        qty: 2,   unit: 'tbsp',  aisle: 'Pantry' },
+    { item: 'Vanilla extract',    qty: 1,   unit: 'tsp',   aisle: 'Pantry' },
+    { item: 'Sea salt',           qty: 0.5, unit: 'tsp',   aisle: 'Spices & Herbs' }
+  ],
+  steps: [
+    'Heat the oven to 350°F (175°C). Toast the oats, almonds and pumpkin seeds on a sheet pan for 10 minutes, until they smell nutty. Chop the almonds roughly once cool.',
+    'Line an 8×8 pan with parchment, leaving overhang on two sides so you can lift the slab out.',
+    'Simmer the maple syrup, almond butter, coconut oil and salt in a saucepan for 2 minutes, stirring — let it bubble rather than just melt. Under-cooked syrup is why homemade bars fall apart.',
+    'Off the heat, stir in the vanilla, then the toasted oats and nuts and the cranberries.',
+    'Tip into the pan and press down HARD with a flat-bottomed glass. This is the difference between bars and granola.',
+    'Chill 2 hours before lifting out and cutting. Store refrigerated.'
+  ]
+},
+{
+  id: 'v-s-8',
+  name: 'Beet & Berry Recovery Smoothie',
+  diet: 'vegan', meal: 'snack', emoji: '🫐',
+  time: 5, servings: 2, difficulty: 'Easy',
+  blurb: 'Cooked beet, mixed berries and tart cherry — earthy, deep purple, and genuinely refreshing after a hard session.',
+  tags: ['Post-Workout', 'Quick', 'High Fiber'],
+  nutrition: { calories: 310, protein: 22, carbs: 44, fat: 5 },
+  micros: { fiber: 10, sugar: 28, sodium: 260, potassium: 1080, calcium: 400, iron: 3.6, vitaminC: 42, vitaminA: 60 },
+  ingredients: [
+    { item: 'Cooked beets',           qty: 6,   unit: 'oz',    aisle: 'Produce' },
+    { item: 'Frozen mixed berries',   qty: 2,   unit: 'cup',   aisle: 'Frozen' },
+    { item: 'Vegan protein powder',   qty: 1,   unit: 'scoop', aisle: 'Pantry' },
+    { item: 'Unsweetened soy milk',   qty: 1.5, unit: 'cup',   aisle: 'Dairy Alternatives' },
+    { item: 'Tart cherry juice',      qty: 0.5, unit: 'cup',   aisle: 'Pantry' },
+    { item: 'Fresh ginger',           qty: 1,   unit: 'inch',  aisle: 'Produce' },
+    { item: 'Lemon',                  qty: 0.5, unit: 'whole', aisle: 'Produce' }
+  ],
+  steps: [
+    'Use pre-cooked vacuum-packed beets, not raw — raw beet stays gritty no matter how long you blend it.',
+    'Blend the soy milk, cherry juice, protein powder and beets until smooth.',
+    'Add the frozen berries, ginger and lemon juice and blend again until thick.',
+    'The lemon lifts the earthiness of the beet; without it the whole thing tastes like soil.'
+  ]
+},
+
+/* ------------------------------ pescatarian ------------------------------- */
+{
+  id: 'p-s-1',
+  name: 'Smoked Salmon Cucumber Bites',
+  diet: 'pescatarian', meal: 'snack', emoji: '🥒',
+  time: 12, servings: 4, difficulty: 'Easy',
+  blurb: 'Cucumber rounds topped with avocado, smoked salmon and dill. No bread, no dairy, no cooking.',
+  tags: ['No Cook', 'Low Carb', 'Omega-3'],
+  nutrition: { calories: 188, protein: 16, carbs: 8, fat: 10 },
+  micros: { fiber: 4, sugar: 3, sodium: 640, potassium: 520, calcium: 40, iron: 1.2, vitaminC: 12, vitaminA: 50 },
+  ingredients: [
+    { item: 'Smoked salmon',      qty: 8,   unit: 'oz',    aisle: 'Seafood' },
+    { item: 'Cucumber',           qty: 2,   unit: 'whole', aisle: 'Produce' },
+    { item: 'Avocado',            qty: 1,   unit: 'whole', aisle: 'Produce' },
+    { item: 'Lemon',              qty: 1,   unit: 'whole', aisle: 'Produce' },
+    { item: 'Fresh dill',         qty: 3,   unit: 'tbsp',  aisle: 'Produce' },
+    { item: 'Capers',             qty: 2,   unit: 'tbsp',  aisle: 'Pantry' },
+    { item: 'Red onion',          qty: 0.25,unit: 'whole', aisle: 'Produce' }
+  ],
+  steps: [
+    'Cut the cucumbers into thick coins, about ½ inch — thin slices bend and drop their topping.',
+    'Mash the avocado with lemon juice, salt and pepper until smooth.',
+    'Spoon or pipe a little avocado onto each round.',
+    'Top with a folded ribbon of smoked salmon, a few capers, slivers of red onion and a dill frond.',
+    'Assemble within an hour of serving; the cucumber weeps if it sits.'
+  ]
+},
+{
+  id: 'p-s-2',
+  name: 'Spicy Tuna Cucumber Boats',
+  diet: 'pescatarian', meal: 'snack', emoji: '🌶️',
+  time: 12, servings: 3, difficulty: 'Easy',
+  blurb: 'Sriracha tuna with vegan mayo and sesame, spooned into hollowed cucumber halves.',
+  tags: ['No Cook', 'High Protein', 'Low Carb'],
+  nutrition: { calories: 256, protein: 20, carbs: 12, fat: 14 },
+  micros: { fiber: 3, sugar: 4, sodium: 520, potassium: 480, calcium: 40, iron: 1.4, vitaminC: 10, vitaminA: 40 },
+  ingredients: [
+    { item: 'Canned tuna in water',qty: 2,  unit: 'can',   aisle: 'Pantry' },
+    { item: 'Cucumber',           qty: 3,   unit: 'whole', aisle: 'Produce' },
+    { item: 'Vegan mayonnaise',   qty: 3,   unit: 'tbsp',  aisle: 'Pantry' },
+    { item: 'Sriracha',           qty: 1,   unit: 'tbsp',  aisle: 'Pantry' },
+    { item: 'Toasted sesame oil', qty: 1,   unit: 'tsp',   aisle: 'Pantry' },
+    { item: 'Scallion',           qty: 3,   unit: 'whole', aisle: 'Produce' },
+    { item: 'Avocado',            qty: 1,   unit: 'whole', aisle: 'Produce' },
+    { item: 'Sesame seeds',       qty: 1,   unit: 'tbsp',  aisle: 'Nuts & Seeds' },
+    { item: 'Lime',               qty: 1,   unit: 'whole', aisle: 'Produce' }
+  ],
+  steps: [
+    'Halve the cucumbers lengthwise and scrape out the seeds with a teaspoon to make a channel.',
+    'Drain the tuna thoroughly — press it against the lid — then flake it into a bowl.',
+    'Mix with the vegan mayo, sriracha, sesame oil, sliced scallions and lime juice.',
+    'Fold in the diced avocado last so it stays in pieces.',
+    'Spoon into the cucumber channels and scatter with sesame seeds. Cut crosswise into short lengths to eat by hand.'
+  ]
+},
+
+/* ------------------------- vegetarian & no restrictions ------------------- */
+{
+  id: 'o-s-1',
+  name: 'Greek Yogurt Berry Smoothie',
+  diet: 'vegetarian', meal: 'snack', emoji: '🥛',
+  time: 5, servings: 2, difficulty: 'Easy',
+  blurb: 'Thick, tangy and high in protein without any powder. Greek yogurt does all the work.',
+  tags: ['Quick', 'High Protein', 'No Cook'],
+  nutrition: { calories: 310, protein: 24, carbs: 42, fat: 5 },
+  micros: { fiber: 6, sugar: 32, sodium: 110, potassium: 720, calcium: 420, iron: 1.2, vitaminC: 38, vitaminA: 60 },
+  ingredients: [
+    { item: 'Greek yogurt (2%)',      qty: 1.5, unit: 'cup',   aisle: 'Dairy & Eggs' },
+    { item: 'Frozen mixed berries',   qty: 2,   unit: 'cup',   aisle: 'Frozen' },
+    { item: 'Frozen banana',          qty: 1,   unit: 'whole', aisle: 'Frozen' },
+    { item: 'Whole milk',             qty: 0.75,unit: 'cup',   aisle: 'Dairy & Eggs' },
+    { item: 'Honey',                  qty: 1,   unit: 'tbsp',  aisle: 'Pantry' },
+    { item: 'Vanilla extract',        qty: 0.5, unit: 'tsp',   aisle: 'Pantry' }
+  ],
+  steps: [
+    'Blend the milk, yogurt, honey and vanilla until smooth.',
+    'Add the frozen fruit and blend again, stopping to scrape down once.',
+    'Keep it thick — if it will not move, nudge it with a spoonful of milk rather than a pour.'
+  ]
+},
+{
+  id: 'o-s-2',
+  name: 'Buffalo Chicken Dip',
+  diet: 'omnivore', meal: 'snack', emoji: '🍗',
+  time: 35, servings: 8, difficulty: 'Easy',
+  blurb: 'Shredded chicken, hot sauce and melted cheese, baked until bubbling. Party food, unapologetically.',
+  tags: ['Crowd Pleaser', 'Low Carb', 'High Protein'],
+  nutrition: { calories: 294, protein: 22, carbs: 6, fat: 20 },
+  micros: { fiber: 1, sugar: 3, sodium: 1080, potassium: 320, calcium: 220, iron: 0.9, vitaminC: 8, vitaminA: 140 },
+  ingredients: [
+    { item: 'Cooked shredded chicken', qty: 3, unit: 'cup',   aisle: 'Meat' },
+    { item: 'Cream cheese',       qty: 8,   unit: 'oz',    aisle: 'Dairy & Eggs' },
+    { item: 'Buffalo hot sauce',  qty: 0.66,unit: 'cup',   aisle: 'Pantry' },
+    { item: 'Greek yogurt (2%)',  qty: 0.5, unit: 'cup',   aisle: 'Dairy & Eggs' },
+    { item: 'Sharp cheddar',      qty: 6,   unit: 'oz',    aisle: 'Dairy & Eggs' },
+    { item: 'Scallion',           qty: 4,   unit: 'whole', aisle: 'Produce' },
+    { item: 'Celery',             qty: 6,   unit: 'stalk', aisle: 'Produce' },
+    { item: 'Carrot',             qty: 4,   unit: 'whole', aisle: 'Produce' }
+  ],
+  steps: [
+    'Heat the oven to 350°F (175°C). Let the cream cheese come to room temperature — cold cream cheese will stay in lumps no matter how hard you beat it.',
+    'Beat the cream cheese with the yogurt and buffalo sauce until completely smooth.',
+    'Fold in the shredded chicken and half the cheddar.',
+    'Spread into a baking dish, top with the remaining cheddar, and bake 22–25 minutes until bubbling at the edges.',
+    'Rest 5 minutes, scatter with scallions, and serve with celery and carrot sticks.'
+  ]
 }
 
 ];

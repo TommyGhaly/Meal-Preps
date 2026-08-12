@@ -18,9 +18,14 @@ then open <http://localhost:8123>.
 
 ## What's in it
 
-**74 recipes** — 24 vegan, 23 pescatarian, 24 unrestricted and 3 vegetarian,
-spread across breakfast, lunch and dinner (8 per meal for each of the three main
-diets).
+**86 recipes** across four categories — **Breakfast, Lunch, Dinner and
+Snacks & Drinks**. By diet: 32 vegan, 25 pescatarian, 25 unrestricted and 4
+vegetarian.
+
+The Snacks & Drinks section holds smoothies, protein shakes, a mango lassi,
+energy balls, granola bars, hummus and dips — smaller portions than a meal, and
+they get their own slot in the week planner (so the grid is 7 days × 4 = 28
+slots).
 
 ### What "pescatarian" means here
 
@@ -41,10 +46,10 @@ pescatarian by this definition.
   card — the difficulty is a 3-bar meter (green Easy / amber Medium / pink Hard)
   so you can scan for a quick weeknight recipe at a glance.
 - Three diet tabs. The filtering is *inclusive*: **Vegan** shows only vegan
-  (24), **Pescatarian** shows pescatarian **+** vegan (47, all dairy- and
-  egg-free), **No Restrictions** shows everything (74).
-- Recipes are grouped into Breakfast / Lunch / Dinner sections, with chips to
-  narrow to one meal.
+  (32), **Pescatarian** shows pescatarian **+** vegan (57, all dairy- and
+  egg-free), **No Restrictions** shows everything (86).
+- Recipes are grouped into Breakfast / Lunch / Dinner / Snacks & Drinks
+  sections, with chips to narrow to one category.
 - Search covers recipe names, descriptions, tags **and ingredients** — so
   "tahini" or "shrimp" finds the right things.
 - Sort by calories, protein, cook time (fastest or longest), **difficulty
@@ -62,8 +67,9 @@ pescatarian by this definition.
 - Numbered method steps.
 
 ### Week Plan tab
-- 7 days × 3 meals. Click an empty slot to pick a recipe, or use **Surprise me**
-  to fill the whole week at random from the current diet tab.
+- 7 days × 4 slots (breakfast, lunch, dinner, snack). Click an empty slot to
+  pick a recipe, or use **Surprise me** to fill the whole week at random from
+  the current diet tab.
 - Drag meals between days to rearrange (dropping onto a filled slot swaps them).
 - Click the `×1` badge on a meal to cycle how many portions you're cooking
   (1→2→3→4). Calories and the shopping list update accordingly.
@@ -119,11 +125,11 @@ cream-on-charcoal wastes ink and comes out unreadable.
 | `app.js` | Filtering, planner, shopping list, charts, persistence |
 | `data/recipes.js` | The recipe database — edit this to add your own |
 | `data/photos.js` | Photo filename + credit for each recipe |
-| `images/` | The 74 dish photos (~14 MB), stored locally so it works offline |
+| `images/` | The 86 dish photos (~16 MB), stored locally so it works offline |
 
 ## Photos and licensing
 
-All 74 dish photos are real photographs from **Wikimedia Commons**, downloaded
+All 86 dish photos are real photographs from **Wikimedia Commons**, downloaded
 into `images/` so the site works with no internet connection. No photo is used
 for more than one recipe. Each one is used
 under its Creative Commons license (CC0, CC BY, or CC BY-SA), and every recipe
@@ -145,7 +151,7 @@ Append an object to the `RECIPES` array in `data/recipes.js`:
   name: 'Recipe Name',
   diet: 'vegan',            // 'vegan' | 'pescatarian' | 'vegetarian' | 'omnivore'
                             // 'pescatarian' must be dairy-free and egg-free
-  meal: 'dinner',           // 'breakfast' | 'lunch' | 'dinner'
+  meal: 'dinner',           // 'breakfast' | 'lunch' | 'dinner' | 'snack'
   emoji: '🍲',
   time: 30,                 // minutes — shown as the "time to make" badge
   servings: 4,              // servings the ingredient quantities below make

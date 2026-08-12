@@ -519,5 +519,89 @@ const PHOTOS = {
   "author": "jillllybean",
   "license": "CC BY-SA 2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Braised_Short_Ribs_low_(18135093106).jpg"
+ },
+ "v-s-1": {
+  "file": "images/v-s-1.jpg",
+  "title": "Green Smoothie",
+  "author": "Annapowell",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Green_Smoothie.jpg"
+ },
+ "v-s-2": {
+  "file": "images/v-s-2.jpg",
+  "title": "Strawberry smoothie with perls",
+  "author": "Anidae",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Strawberry_smoothie_with_perls.jpg"
+ },
+ "v-s-3": {
+  "file": "images/v-s-3.jpg",
+  "title": "Lassi de mango",
+  "author": "ProtoplasmaKid",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lassi_de_mango.JPG"
+ },
+ "v-s-4": {
+  "file": "images/v-s-4.jpg",
+  "title": "Chocolate milkshake ... 😋",
+  "author": "Bernard DUPONT",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Chocolate_milkshake_..._%F0%9F%98%8B.jpg"
+ },
+ "v-s-5": {
+  "file": "images/v-s-5.jpg",
+  "title": "Raw-energy-balls (49658797242)",
+  "author": "Meg H",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Raw-energy-balls_(49658797242).jpg"
+ },
+ "v-s-6": {
+  "file": "images/v-s-6.jpg",
+  "title": "Black bean hummus and vegetables - 2021-11-20 - Sarah Stierch",
+  "author": "Missvain",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Black_bean_hummus_and_vegetables_-_2021-11-20_-_Sarah_Stierch.jpg"
+ },
+ "v-s-7": {
+  "file": "images/v-s-7.jpg",
+  "title": "Granola bars",
+  "author": "LironOmri12",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Granola_bars.jpg"
+ },
+ "v-s-8": {
+  "file": "images/v-s-8.jpg",
+  "title": "Blueberry Cacao Coconut Smoothie (12912829224)",
+  "author": "Ryan Snyder",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Blueberry_Cacao_Coconut_Smoothie_(12912829224).jpg"
+ },
+ "p-s-1": {
+  "file": "images/p-s-1.jpg",
+  "title": "Smoked salmon canapes",
+  "author": "Khaled",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Smoked_salmon_canapes.jpg"
+ },
+ "p-s-2": {
+  "file": "images/p-s-2.jpg",
+  "title": "Tuna salad 001",
+  "author": "s nak from japan",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tuna_salad_001.jpg"
+ },
+ "o-s-1": {
+  "file": "images/o-s-1.jpg",
+  "title": "-2020-01-13 Fruit and Yogurt Breakfast Parfait, Trimingham",
+  "author": "Kolforn (Kolforn) I'd appreciate if you could mail me (Kolforn@gmail.com) if you want to use this picture out of the Wikimedia project scope. This file is licensed under the Creative Commons Attribution-Share Alike 4.0 International license. You are free: to share – to copy, distribute and transmit the work to remix – to adapt the work Under the following conditions: attribution – You must give appropriate credit, provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use. share alike – If you remix, transform, or build upon the material, you must distribute your contributions under the same or compatible license as the original.https://creativecommons.org/licenses/by-sa/4.0CC BY-SA 4.0 Creative Commons Attribution-Share Alike 4.0 truetrue",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:-2020-01-13_Fruit_and_Yogurt_Breakfast_Parfait,_Trimingham.JPG"
+ },
+ "o-s-2": {
+  "file": "images/o-s-2.jpg",
+  "title": "2018-08-16 21 23 41 Classic appetizer combo (Chips with spinach-artichoke dip, mozzarella sticks, honey-bbq buffalo wings and chicken quesadilla) at the Applebee's in Fair Lakes, Fairfax County, Virginia",
+  "author": "Famartin",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2018-08-16_21_23_41_Classic_appetizer_combo_(Chips_with_spinach-artichoke_dip,_mozzarella_sticks,_honey-bbq_buffalo_wings_and_chicken_quesadilla)_at_the_Applebee%27s_in_Fair_Lakes,_Fairfax_County,_Virginia.jpg"
  }
 };

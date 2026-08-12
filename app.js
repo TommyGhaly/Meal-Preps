@@ -3,11 +3,13 @@
    ═══════════════════════════════════════════════════════════════ */
 
 const DAYS  = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-const MEALS = ['breakfast','lunch','dinner'];
+const MEALS = ['breakfast','lunch','dinner','snack'];
+/* `short` is used where space is tight — planner slots and picker headings */
 const MEAL_INFO = {
-  breakfast: { label:'Breakfast', emoji:'☀️' },
-  lunch:     { label:'Lunch',     emoji:'🥗' },
-  dinner:    { label:'Dinner',    emoji:'🌙' }
+  breakfast: { label:'Breakfast',       short:'Breakfast' },
+  lunch:     { label:'Lunch',           short:'Lunch'     },
+  dinner:    { label:'Dinner',          short:'Dinner'    },
+  snack:     { label:'Snacks & Drinks', short:'Snack'     }
 };
 const DIET_LABEL = { vegan:'Vegan', pescatarian:'Pescatarian', vegetarian:'Vegetarian', omnivore:'No restrictions' };
 const AISLE_EMOJI = {
@@ -518,7 +520,7 @@ function openPicker(day, meal, preselectId=null){
     $('#pickTitle').textContent = `Where does this go?`;
     $('#pickSub').textContent = `Pick a slot for ${r.name}.`;
   }else{
-    $('#pickTitle').textContent = `Add ${MEAL_INFO[meal].label.toLowerCase()}`;
+    $('#pickTitle').textContent = `Add a ${MEAL_INFO[meal].short.toLowerCase()}`;
     $('#pickSub').textContent = `${day} · choose a recipe for this slot.`;
   }
   $('#pickerSearch').value = '';
@@ -549,7 +551,7 @@ function renderPickerList(q){
         <span class="pick-emoji">${MEAL_INFO[meal].emoji}</span>
         <span class="pick-body">
           <span class="pick-name">${day}</span>
-          <span class="pick-meta"><span>${MEAL_INFO[meal].label}</span>${cur ? `<span>currently: ${escapeHtml(byId(cur.id).name)}</span>` : '<span>empty</span>'}</span>
+          <span class="pick-meta"><span>${MEAL_INFO[meal].short}</span>${cur ? `<span>currently: ${escapeHtml(byId(cur.id).name)}</span>` : '<span>empty</span>'}</span>
         </span>
         <span class="pick-cal">${cur ? '↺' : '＋'}<small>${cur ? 'replace' : 'add'}</small></span>
       </button>`;
@@ -568,7 +570,7 @@ function renderPickerList(q){
   );
 
   if(!list.length){
-    host.innerHTML = `<p class="pick-empty">No ${pickerTarget.meal} recipes match “${escapeHtml(q)}”.</p>`;
+    host.innerHTML = `<p class="pick-empty">No ${MEAL_INFO[pickerTarget.meal].short.toLowerCase()} recipes match “${escapeHtml(q)}”.</p>`;
     return;
   }
   host.innerHTML = list.map(r => `
@@ -648,7 +650,7 @@ function renderPlanner(){
         if(!r) return `
           <div class="slot" data-day="${day}" data-meal="${meal}">
             <span class="slot-plus">＋</span>
-            <span class="slot-label">${MEAL_INFO[meal].label}</span>
+            <span class="slot-label">${MEAL_INFO[meal].short}</span>
           </div>`;
         const cal = r.nutrition.calories * (e.portions || 1);
         return `
@@ -657,7 +659,7 @@ function renderPlanner(){
             <button class="slot-x" data-remove="${day}|${meal}" aria-label="Remove">×</button>
             <span class="photo slot-thumb">${photoTag(r, '120px')}</span>
             <span class="slot-info">
-              <span class="slot-meal">${MEAL_INFO[meal].label}</span>
+              <span class="slot-meal">${MEAL_INFO[meal].short}</span>
               <span class="slot-name">${escapeHtml(r.name)}</span>
               <span class="slot-cal">${cal} kcal
                 <button class="slot-portions" data-portions="${day}|${meal}"
@@ -1204,6 +1206,7 @@ function init(){
   // keep the headline honest as the book grows
   const total = RECIPES.length;
   $('#heroRecipeCount').dataset.count = total;
+  $('#heroSlotCount').dataset.count = DAYS.length * MEALS.length;
   $('#heroEyebrow').textContent = `${total} recipes · 3 diets · full macros`;
 
   renderCookbook();
