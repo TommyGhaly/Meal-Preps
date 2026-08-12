@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meal Prep · Cookbook & Weekly Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍳</text></svg>">
+<script>
+  /* Set the theme before first paint so the page never flashes the wrong one. */
+  (function(){
+    var saved;
+    try{ saved = localStorage.getItem('mealprep.theme'); }catch(e){}
+    document.documentElement.dataset.theme = saved || 'dark';
+  })();
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <h1>Meal&nbsp;Prep</h1>
+      <p>cookbook &amp; weekly planner</p>
+    </div>
+
+    <nav class="viewnav" role="tablist" aria-label="Main sections">
+      <span class="viewnav-glider" id="viewGlider"></span>
+      <button class="viewnav-btn is-active" data-view="cookbook" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h11a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2Z"/><path d="M8 3v18"/></svg>
+        <span>Cookbook</span>
+      </button>
+      <button class="viewnav-btn" data-view="planner" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        <span>Week Plan</span>
+        <em class="nav-badge" id="planBadge">0</em>
+      </button>
+      <button class="viewnav-btn" data-view="shopping" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24"><path d="M4 5h2l2.2 10.5a2 2 0 0 0 2 1.5h7a2 2 0 0 0 2-1.6L21 8H7"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>
+        <span>Shopping</span>
+        <em class="nav-badge" id="shopBadge">0</em>
+      </button>
+    </nav>
+
+    <button class="theme-toggle" id="themeToggle" aria-label="Switch between dark and light mode" title="Switch theme">
+      <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ══════════════════════════ COOKBOOK ══════════════════════════ -->
+  <section class="view is-active" id="view-cookbook">
+
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow" id="heroEyebrow">recipes · 3 diets · full macros</p>
+        <h2 class="hero-title">Cook well,<br><em>on purpose.</em></h2>
+        <span class="hero-rule"></span>
+        <p class="hero-sub">Browse by diet and meal, read the full nutrition breakdown, build your week, and walk out the door with a shopping list.</p>
+      </div>
+      <div class="hero-stats" id="heroStats">
+        <div class="hstat"><span class="hstat-num" id="heroRecipeCount" data-count="36">0</span><span class="hstat-label">Recipes</span></div>
+        <div class="hstat"><span class="hstat-num" data-count="3">0</span><span class="hstat-label">Diets</span></div>
+        <div class="hstat"><span class="hstat-num" data-count="21">0</span><span class="hstat-label">Meal slots</span></div>
+      </div>
+    </div>
+
+    <!-- diet tabs -->
+    <div class="diet-tabs" role="tablist" aria-label="Diet">
+      <span class="diet-glider" id="dietGlider"></span>
+      <button class="diet-tab is-active" data-diet="all" role="tab" aria-selected="true">
+<span class="dt-body"><strong>No Restrictions</strong><small id="cnt-all">36 recipes</small></span>
+      </button>
+      <button class="diet-tab" data-diet="pescatarian" role="tab" aria-selected="false">
+        <span class="dt-body"><strong>Pescatarian</strong><small id="cnt-pescatarian">24 recipes</small></span>
+      </button>
+      <button class="diet-tab" data-diet="vegan" role="tab" aria-selected="false">
+        <span class="dt-body"><strong>Vegan</strong><small id="cnt-vegan">12 recipes</small></span>
+      </button>
+    </div>
+
+    <!-- filters -->
+    <div class="toolbar">
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        <input type="search" id="searchInput" placeholder="Search recipes, ingredients, tags…" autocomplete="off">
+        <button class="search-clear" id="searchClear" aria-label="Clear search">×</button>
+      </div>
+      <div class="meal-chips" id="mealChips">
+        <button class="chip is-active" data-meal="all">All meals</button>
+        <button class="chip" data-meal="breakfast">Breakfast</button>
+        <button class="chip" data-meal="lunch">Lunch</button>
+        <button class="chip" data-meal="dinner">Dinner</button>
+      </div>
+      <label class="sort">
+        <span>Sort</span>
+        <select id="sortSelect">
+          <option value="default">Featured</option>
+          <option value="cal-asc">Calories ↓ low first</option>
+          <option value="cal-desc">Calories ↑ high first</option>
+          <option value="protein">Most protein</option>
+          <option value="time">Fastest first</option>
+          <option value="time-desc">Longest first</option>
+          <option value="diff-asc">Easiest first</option>
+          <option value="diff-desc">Hardest first</option>
+          <option value="name">A–Z</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="recipeSections"></div>
+    <div class="empty" id="emptyState" hidden>
+      <div class="empty-emoji">🍽️</div>
+      <h3>Nothing matches that</h3>
+      <p>Try a different search term or clear your filters.</p>
+      <button class="btn btn-ghost" id="resetFilters">Reset filters</button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════ PLANNER ══════════════════════════ -->
+  <section class="view" id="view-planner">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">Your Week</h2>
+        <p class="section-sub">Click any empty slot to add a recipe, or drag cards between days.</p>
+      </div>
+      <div class="section-actions">
+        <button class="btn btn-ghost" id="autoFillBtn">Surprise me</button>
+        <button class="btn btn-ghost danger" id="clearPlanBtn">Clear week</button>
+        <button class="btn btn-primary" id="goShoppingBtn">Build shopping list →</button>
+      </div>
+    </div>
+
+    <!-- weekly nutrition dashboard -->
+    <div class="dash">
+      <div class="dash-card dash-hero">
+        <div class="dash-label">Daily average</div>
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 200 200">
+            <circle class="ring-track" cx="100" cy="100" r="82"/>
+            <circle class="ring-fill" id="calRing" cx="100" cy="100" r="82"/>
+          </svg>
+          <div class="ring-center">
+            <span class="ring-num" id="calAvg">0</span>
+            <span class="ring-unit">kcal / day</span>
+            <span class="ring-goal" id="calGoalNote">of 2,000 goal</span>
+          </div>
+        </div>
+        <label class="goal-input">
+          <span>Daily goal</span>
+          <input type="number" id="calGoal" value="2000" min="800" max="6000" step="50">
+        </label>
+      </div>
+
+      <div class="dash-card">
+        <div class="dash-label">Macro split</div>
+        <div class="donut-wrap">
+          <svg class="donut" viewBox="0 0 120 120">
+            <circle class="donut-track" cx="60" cy="60" r="44"/>
+            <circle class="donut-seg seg-p" id="segProtein" cx="60" cy="60" r="44"/>
+            <circle class="donut-seg seg-c" id="segCarbs"   cx="60" cy="60" r="44"/>
+            <circle class="donut-seg seg-f" id="segFat"     cx="60" cy="60" r="44"/>
+          </svg>
+          <div class="donut-center"><span id="donutMeals">0</span><small>meals</small></div>
+        </div>
+        <ul class="macro-legend" id="weekMacroLegend">
+          <li><i class="dot dot-p"></i>Protein<b id="wkProtein">0g</b><em id="wkProteinPct">0%</em></li>
+          <li><i class="dot dot-c"></i>Carbs<b id="wkCarbs">0g</b><em id="wkCarbsPct">0%</em></li>
+          <li><i class="dot dot-f"></i>Fat<b id="wkFat">0g</b><em id="wkFatPct">0%</em></li>
+        </ul>
+      </div>
+
+      <div class="dash-card">
+        <div class="dash-label">Weekly micronutrients</div>
+        <div class="micro-list" id="weekMicros"></div>
+      </div>
+    </div>
+
+    <!-- macro & nutrient totals -->
+    <section class="totals" id="totalsPanel">
+      <div class="totals-head">
+        <h3>Totals</h3>
+        <div class="totals-toggle" id="totalsToggle" role="group" aria-label="Totals basis">
+          <button class="tt-btn is-active" data-basis="week">Whole week</button>
+          <button class="tt-btn" data-basis="day">Per day</button>
+          <button class="tt-btn" data-basis="meal">Per meal</button>
+        </div>
+      </div>
+      <table class="totals-table">
+        <thead>
+          <tr><th class="tt-name">Nutrient</th><th class="tt-amt">Amount</th>
+              <th class="tt-share">Share of calories</th><th class="tt-dv">% daily value</th></tr>
+        </thead>
+        <tbody id="totalsBody"></tbody>
+      </table>
+      <p class="totals-note" id="totalsNote"></p>
+    </section>
+
+    <div class="week-grid" id="weekGrid"></div>
+  </section>
+
+  <!-- ══════════════════════════ SHOPPING ══════════════════════════ -->
+  <section class="view" id="view-shopping">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">Shopping List</h2>
+        <p class="section-sub" id="shopSub">Generated from your week plan, combined and sorted by aisle.</p>
+      </div>
+      <div class="section-actions">
+        <button class="btn btn-ghost" id="uncheckAllBtn">Uncheck all</button>
+        <button class="btn btn-ghost" id="copyListBtn">Copy list</button>
+        <button class="btn btn-primary" id="printListBtn">Print</button>
+      </div>
+    </div>
+
+    <div class="shop-progress">
+      <div class="shop-progress-bar"><span id="shopBar"></span></div>
+      <span class="shop-progress-text" id="shopProgressText">0 of 0 collected</span>
+    </div>
+
+    <div id="shoppingContent"></div>
+  </section>
+
+</main>
+
+<footer class="foot wrap">
+  <p>Built for the kitchen. Everything saves to this browser automatically.</p>
+  <p class="foot-credit">Dish photography from <a href="https://commons.wikimedia.org" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>,
+     used under Creative Commons licenses. Each recipe page credits its own photographer and license.</p>
+</footer>
+
+<!-- ══════════════════════ RECIPE MODAL ══════════════════════ -->
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <article class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    <div class="modal-scroll" id="modalScroll"></div>
+  </article>
+</div>
+
+<!-- ══════════════════════ PICKER MODAL ══════════════════════ -->
+<div class="modal-backdrop" id="pickerBackdrop" hidden>
+  <article class="modal modal-picker" role="dialog" aria-modal="true" aria-labelledby="pickTitle">
+    <button class="modal-close" id="pickerClose" aria-label="Close">×</button>
+    <header class="picker-head">
+      <h3 id="pickTitle">Add a recipe</h3>
+      <p id="pickSub">Choose something for this slot.</p>
+      <div class="search search-inline">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        <input type="search" id="pickerSearch" placeholder="Search…" autocomplete="off">
+      </div>
+    </header>
+    <div class="picker-list" id="pickerList"></div>
+  </article>
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<script src="data/recipes.js"></script>
+<script src="data/photos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
